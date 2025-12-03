@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Entrar - Duck Seeds</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans">
+  <div class="min-h-screen flex items-center justify-center">
+    <div class="bg-white p-8 rounded-xl shadow-md w-full max-w-md">
+      <h2 class="text-2xl font-bold mb-4">Entrar</h2>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium">Email</label>
+          <input required id="email" type="email" class="w-full border rounded px-3 py-2"/>
+        </div>
+        <div>
+          <label class="block text-sm font-medium">Senha</label>
+          <input required id="password" type="password" class="w-full border rounded px-3 py-2"/>
+        </div>
+        <div class="flex items-center justify-between">
+          <button type="submit" class="bg-purple-600 text-white px-4 py-2 rounded">Entrar</button>
+          <a href="cadastro.html" class="text-sm text-purple-600">Criar conta</a>
+        </div>
+      </form>
+      <p id="msg" class="text-sm text-red-500 mt-3"></p>
+    </div>
+  </div>
+
+<script>
+(function(){
+  // Users saved under 'duckseeds_users' as array of {name,email,password}
+  function getUsers(){ try{ return JSON.parse(localStorage.getItem('duckseeds_users')) || []; }catch(e){ return []; } }
+  function saveSession(user){ localStorage.setItem('duckseeds_user', JSON.stringify(user)); }
+
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const password = document.getElementById('password').value;
+    const users = getUsers();
+    const found = users.find(u => u.email === email && u.password === password);
+    const msg = document.getElementById('msg');
+    if(found){
+      saveSession({ name: found.name, email: found.email });
+      msg.style.color = 'green';
+      msg.textContent = 'Login realizado! Redirecionando...';
+      setTimeout(()=> window.location.href = 'index.html', 900);
+    } else {
+      msg.style.color = 'red';
+      msg.textContent = 'Usuário ou senha inválidos.';
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

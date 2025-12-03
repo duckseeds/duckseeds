@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Duck Seeds - Loja Online de Sementes Premium</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Roboto:wght@300;400;500;700&display=swap');
+        .logo-font { font-family: 'Fredoka One', cursive; }
+        .body-font { font-family: 'Roboto', sans-serif; }
+        .colorful-bg { background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1); }
+        .product-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .price-select { width:100%; padding:8px; border-radius:8px; border:1px solid #e5e7eb; margin-bottom:8px; background:white; font-weight:600; }
+        .price-tag { background: linear-gradient(45deg,#ff6b6b,#feca57); border-radius:20px; padding:5px 15px; color:white; font-weight:bold; display:inline-block; margin:5px 0; }
+        .btn-primary { background: linear-gradient(45deg,#667eea,#764ba2); transition: all 0.3s ease; }
+        .btn-primary:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body class="body-font bg-gray-50">
+    <header class="colorful-bg shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <img src="logo.png" alt="Duck Seeds Logo" class="h-14 w-14 object-contain rounded-full border-2 border-white shadow-lg">
+                <h1 class="logo-font text-white text-2xl md:text-3xl font-bold">Duck Seeds</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="login.html" class="text-white font-semibold hover:text-yellow-300"><i class="fas fa-user mr-2"></i>Entrar</a>
+                <a href="checkout.html" class="text-white font-semibold hover:text-yellow-300 flex items-center">
+                    <i class="fas fa-shopping-cart mr-2"></i> Carrinho
+                    <span id="cart-counter" class="ml-2 inline-block bg-white text-purple-700 rounded-full px-2 py-1 text-sm font-bold">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Promo -->
+    <section class="py-8 px-4">
+        <div class="container mx-auto">
+            <div class="bg-white rounded-2xl p-6 shadow-md text-center">
+                <h2 class="text-2xl font-bold">Bem-vindo à Duck Seeds</h2>
+                <p class="text-sm text-gray-600 mt-2">Escolha seus packs, selecione o preço e finalize pelo WhatsApp.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produtos (resumido para exemplo) -->
+    <section class="py-8 px-4">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Produto exemplo -->
+            <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden p-6">
+                <div class="text-center mb-4">
+                    <i class="fas fa-seedling text-5xl text-green-500"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Purple Haze - Fotoperíodo</h3>
+                <p class="text-sm text-gray-600 mb-2">Cepa clássica com notas cítricas.</p>
+                <select class="price-select" data-base="110">
+                    <option value="110">R$ 110,00 — 1 seed</option>
+                    <option value="198">R$ 198,00 — pack 2 (–10%)</option>
+                    <option value="264">R$ 264,00 — pack 4 (–40%)</option>
+                    <option value="396">R$ 396,00 — pack 6 (–40%)</option>
+                </select>
+                <div class="price-tag">R$ 110,00</div>
+                <button class="btn-primary w-full mt-4 py-2 rounded-lg text-white font-semibold add-to-cart">
+                    <i class="fas fa-cart-plus mr-2"></i>Adicionar ao carrinho
+                </button>
+            </div>
+
+            <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden p-6">
+                <div class="text-center mb-4">
+                    <i class="fas fa-seedling text-5xl text-purple-500"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Gorilla Glue - Fotoperíodo</h3>
+                <p class="text-sm text-gray-600 mb-2">Potente e resistente.</p>
+                <select class="price-select" data-base="115">
+                    <option value="115">R$ 115,00 — 1 seed</option>
+                    <option value="207">R$ 207,00 — pack 2 (–10%)</option>
+                    <option value="276">R$ 276,00 — pack 4 (–40%)</option>
+                    <option value="414">R$ 414,00 — pack 6 (–40%)</option>
+                </select>
+                <div class="price-tag">R$ 115,00</div>
+                <button class="btn-primary w-full mt-4 py-2 rounded-lg text-white font-semibold add-to-cart">
+                    <i class="fas fa-cart-plus mr-2"></i>Adicionar ao carrinho
+                </button>
+            </div>
+
+            <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden p-6">
+                <div class="text-center mb-4">
+                    <i class="fas fa-tools text-5xl text-yellow-500"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Kit Completo Duck</h3>
+                <p class="text-sm text-gray-600 mb-2">Acessórios + sementes.</p>
+                <select class="price-select" data-base="75">
+                    <option value="75">R$ 75,00 — Kit</option>
+                    <option value="142.5">R$ 142,50 — 2 kits (–5%)</option>
+                    <option value="285">R$ 285,00 — 4 kits</option>
+                    <option value="427.5">R$ 427,50 — 6 kits</option>
+                </select>
+                <div class="price-tag">R$ 75,00</div>
+                <button class="btn-primary w-full mt-4 py-2 rounded-lg text-white font-semibold add-to-cart">
+                    <i class="fas fa-cart-plus mr-2"></i>Adicionar ao carrinho
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 text-center text-sm text-gray-600">
+        © Duck Seeds — Demo LocalStorage
+    </footer>
+
+<script>
+(function(){
+    const WHATSAPP_NUMBER = "5511946564375"; // número fornecido (55 + DDD + número)
+    // Cart stored in localStorage under key 'duckseeds_cart'
+    function getCart(){ try { return JSON.parse(localStorage.getItem('duckseeds_cart')) || []; } catch(e){ return []; } }
+    function saveCart(c){ localStorage.setItem('duckseeds_cart', JSON.stringify(c)); updateCounter(); }
+    function updateCounter(){ const c = getCart(); document.getElementById('cart-counter').textContent = c.length; }
+
+    // initialize selects and buttons
+    document.querySelectorAll('.product-card').forEach(card=>{
+        const select = card.querySelector('.price-select');
+        const priceTag = card.querySelector('.price-tag');
+        const btn = card.querySelector('.add-to-cart');
+        function refresh(){ if(priceTag) priceTag.textContent = 'R$ ' + Number(select.value).toFixed(2).replace('.', ','); }
+        select.addEventListener('change', refresh); refresh();
+
+        btn.addEventListener('click', ()=>{
+            const name = card.querySelector('h3').textContent.trim();
+            const price = Number(select.value);
+            const quantityText = select.options[select.selectedIndex].text.match(/pack|seed|Kit/i);
+            const optionText = select.options[select.selectedIndex].text;
+            const item = { name, price, optionText };
+            const cart = getCart();
+            cart.push(item);
+            saveCart(cart);
+            // small feedback
+            btn.innerHTML = '<i class="fas fa-check mr-2"></i>Adicionado!';
+            setTimeout(()=> btn.innerHTML = '<i class="fas fa-cart-plus mr-2"></i>Adicionar ao carrinho', 1200);
+        });
+    });
+
+    // expose for checkout page
+    window.duckseeds = { getCart, saveCart, WHATSAPP_NUMBER };
+    updateCounter();
+})();
+</script>
+</body>
+</html>

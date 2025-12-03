@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Checkout - Duck Seeds</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans">
+  <div class="min-h-screen py-12">
+    <div class="container mx-auto max-w-3xl bg-white p-8 rounded-xl shadow">
+      <h1 class="text-2xl font-bold mb-4">Checkout</h1>
+
+      <div id="cartArea" class="mb-6">
+        <!-- Items will be injected here -->
+      </div>
+
+      <div class="mb-6">
+        <h3 class="font-semibold mb-2">Dados para contato</h3>
+        <form id="checkoutForm" class="space-y-3">
+          <input id="custName" class="w-full border rounded px-3 py-2" placeholder="Nome completo" required/>
+          <input id="custPhone" class="w-full border rounded px-3 py-2" placeholder="Telefone (ex: 11 9XXXX-XXXX)" required/>
+          <input id="custAddress" class="w-full border rounded px-3 py-2" placeholder="Endereço (opcional)"/>
+          <textarea id="custObs" class="w-full border rounded px-3 py-2" placeholder="Observações (opcional)"></textarea>
+          <div class="flex items-center justify-between">
+            <div class="text-lg font-bold">Total: <span id="totalDisplay">R$ 0,00</span></div>
+            <div>
+              <button id="clearBtn" type="button" class="mr-2 bg-gray-300 px-3 py-2 rounded">Limpar</button>
+              <button id="whatsappBtn" type="button" class="bg-green-600 text-white px-4 py-2 rounded">Finalizar via WhatsApp</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <p class="text-sm text-gray-500">Ao clicar em "Finalizar via WhatsApp" seu app será aberto com a mensagem pronta.</p>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const WHATSAPP_NUMBER = "5511946564375"; // número configurado
+  function getCart(){ try { return JSON.parse(localStorage.getItem('duckseeds_cart')) || []; } catch(e){ return []; } }
+  function saveCart(c){ localStorage.setItem('duckseeds_cart', JSON.stringify(c)); renderCart(); }
+  function formatBRL(v){ return 'R$ ' + Number(v).toFixed(2).replace('.', ','); }
+
+  function renderCart(){
+    const cart = getCart();
+    const cartArea = document.getElementById('cartArea');
+    cartArea.innerHTML = '';
+    if(cart.length===0){
+      cartArea.innerHTML = '<p class="text-gray-600">Carrinho vazio.</p>';
+    } else {
+      const ul = document.createElement('ul');
+      ul.className = 'space-y-3';
+      let total = 0;
+      cart.forEach((it, idx)=>{
+        total += Number(it.price) || 0;
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between border rounded p-3';
+        li.innerHTML = '<div><div class="font-semibold">'+ (it.name||'Produto') +'</div><div class="text-sm text-gray-600">'+ (it.optionText||'') +'</div></div><div class="text-right"><div class="font-bold">'+ formatBRL(it.price) +'</div><button data-idx="'+idx+'" class="removeBtn mt-2 text-sm text-red-600">Remover</button></div>';
+        ul.appendChild(li);
+      });
+      cartArea.appendChild(ul);
+      document.getElementById('totalDisplay').textContent = formatBRL(total);
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.classList && e.target.classList.contains('removeBtn')){
+      const idx = Number(e.target.getAttribute('data-idx'));
+      const cart = getCart();
+      cart.splice(idx,1);
+      saveCart(cart);
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    if(confirm('Limpar todo o carrinho?')){
+      localStorage.removeItem('duckseeds_cart');
+      renderCart();
+    }
+  });
+
+  document.getElementById('whatsappBtn').addEventListener('click', function(){
+    const cart = getCart();
+    if(cart.length===0){ alert('Seu carrinho está vazio.'); return; }
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    if(!name || !phone){ alert('Preencha nome e telefone.'); return; }
+    let total = 0;
+    let lines = cart.map((it,i)=>{ total += Number(it.price)||0; return (i+1)+'. '+it.name+' — '+it.optionText+' — R$ '+Number(it.price).toFixed(2).replace('.',','); });
+    const obs = document.getElementById('custObs').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+    let msg = 'Olá, gostaria de finalizar meu pedido:%0A';
+    msg += lines.join('%0A') + '%0A';
+    msg += '%0ATotal: R$ ' + Number(total).toFixed(2).replace('.',',') + '%0A';
+    msg += '%0ANome: ' + encodeURIComponent(name) + '%0A';
+    msg += 'Telefone: ' + encodeURIComponent(phone) + '%0A';
+    if(address) msg += 'Endereço: ' + encodeURIComponent(address) + '%0A';
+    if(obs) msg += 'Obs: ' + encodeURIComponent(obs) + '%0A';
+    // open whatsapp
+    const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + msg;
+    // Clear cart after opening
+    window.open(url, '_blank');
+    // optional: save last order locally
+    localStorage.setItem('duckseeds_last_order', JSON.stringify({ cart, name, phone, address, obs, total }));
+    localStorage.removeItem('duckseeds_cart');
+    setTimeout(()=>{ window.location.href = 'index.html'; }, 800);
+  });
+
+  // prefill user if logged in
+  document.addEventListener('DOMContentLoaded', function(){
+    renderCart();
+    try {
+      const user = JSON.parse(localStorage.getItem('duckseeds_user'));
+      if(user){
+        if(user.name) document.getElementById('custName').value = user.name;
+        if(user.email) document.getElementById('custPhone').value = user.email;
+      }
+    } catch(e){}
+  });
+})();
+</script>
+
+</body>
+</html>

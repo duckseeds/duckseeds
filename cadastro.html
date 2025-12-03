@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Cadastrar - Duck Seeds</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans">
+  <div class="min-h-screen flex items-center justify-center">
+    <div class="bg-white p-8 rounded-xl shadow-md w-full max-w-md">
+      <h2 class="text-2xl font-bold mb-4">Criar conta</h2>
+      <form id="signupForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium">Nome</label>
+          <input required id="name" type="text" class="w-full border rounded px-3 py-2"/>
+        </div>
+        <div>
+          <label class="block text-sm font-medium">Email</label>
+          <input required id="email" type="email" class="w-full border rounded px-3 py-2"/>
+        </div>
+        <div>
+          <label class="block text-sm font-medium">Senha</label>
+          <input required id="password" type="password" class="w-full border rounded px-3 py-2"/>
+        </div>
+        <div class="flex items-center justify-between">
+          <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">Criar conta</button>
+          <a href="login.html" class="text-sm text-purple-600">Já tenho conta</a>
+        </div>
+      </form>
+      <p id="msg" class="text-sm text-green-500 mt-3"></p>
+    </div>
+  </div>
+
+<script>
+(function(){
+  function getUsers(){ try{ return JSON.parse(localStorage.getItem('duckseeds_users')) || []; }catch(e){ return []; } }
+  function saveUsers(u){ localStorage.setItem('duckseeds_users', JSON.stringify(u)); }
+  function saveSession(user){ localStorage.setItem('duckseeds_user', JSON.stringify(user)); }
+
+  document.getElementById('signupForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const password = document.getElementById('password').value;
+    if(!name || !email || !password) return;
+    const users = getUsers();
+    if(users.find(u=>u.email===email)){
+      document.getElementById('msg').textContent = 'Email já cadastrado.';
+      document.getElementById('msg').style.color = 'red';
+      return;
+    }
+    users.push({ name, email, password });
+    saveUsers(users);
+    saveSession({ name, email });
+    document.getElementById('msg').textContent = 'Conta criada! Redirecionando...';
+    setTimeout(()=> window.location.href='index.html', 900);
+  });
+})();
+</script>
+
+</body>
+</html>
